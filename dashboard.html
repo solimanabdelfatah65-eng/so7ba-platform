@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>so7ba. Executive Dashboard</title>
+<meta name="description" content="so7ba executive command dashboard — live agency leads CRM and sandbox orders from Supabase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+body{font-family:var(--font-en)}
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:26px}
+.login-card{width:min(450px,100%);border-radius:28px;border:1px solid var(--border-gold);
+  background:linear-gradient(165deg,var(--card-strong),var(--card));
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  padding:42px 36px;box-shadow:var(--shadow);text-align:center}
+.login-card .logo{justify-content:center;margin-bottom:12px}
+.login-card h1{font-size:1.65rem;margin-bottom:8px}
+.login-card p{color:var(--muted);font-size:.95rem;margin-bottom:26px}
+.login-card form{text-align:start}
+.form-err{display:none;margin-bottom:16px;padding:12px 16px;border-radius:14px;
+  background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.45);color:#FCA5A5;font-weight:700;font-size:.92rem}
+.form-err.show{display:block}
+.login-note{margin-top:20px;color:var(--faint);font-size:.85rem;line-height:1.6}
+.topbar{position:sticky;top:14px;z-index:50;width:min(1240px,94%);margin:18px auto 0;
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 20px;border-radius:999px;
+  background:var(--nav-bg);border:1px solid var(--border);
+  backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4)}
+.topbar .spacer{flex:1}
+.health{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;
+  border:1px solid var(--border);background:var(--card);font-weight:800;font-size:.85rem}
+.health .dot{width:10px;height:10px;border-radius:50%;background:#A8A29E}
+.health.ok .dot{background:var(--emerald);box-shadow:0 0 0 4px rgba(16,185,129,.18)}
+.health.bad .dot{background:#EF4444;box-shadow:0 0 0 4px rgba(239,68,68,.18)}
+.shell{width:min(1240px,94%);margin:0 auto;padding:44px 0 70px}
+.page-title{font-size:clamp(1.6rem,3.4vw,2.3rem)}
+.page-sub{color:var(--muted);margin-top:6px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:30px 0 22px}
+.kpi{border-radius:22px;border:1px solid var(--border);background:var(--card);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:24px}
+.kpi .lbl{color:var(--muted);font-size:.85rem;font-weight:700}
+.kpi .num{font-size:2.3rem;font-weight:900;line-height:1.15;margin-top:4px}
+.kpi.gold .num{color:var(--gold)} .kpi.green .num{color:var(--emerald)}
+.dash-panel{border-radius:24px;border:1px solid var(--border);background:var(--card);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:26px;margin-bottom:22px}
+.dash-panel .head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.dash-panel h2{font-size:1.3rem}
+.dash-panel .sub{color:var(--muted);font-size:.93rem;margin-bottom:18px}
+.tbl-wrap{overflow-x:auto;border-radius:16px;border:1px solid var(--border)}
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem;min-width:760px}
+.tbl th{background:var(--card-strong);text-align:left;padding:13px 14px;font-size:.8rem;
+  letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.tbl td{padding:13px 14px;border-top:1px solid var(--border);vertical-align:top}
+.tbl tr:hover td{background:rgba(245,158,11,.05)}
+.tbl .strong{font-weight:800}
+.tbl .muted{color:var(--muted);font-size:.85rem}
+.status-sel{padding:7px 10px;border-radius:999px;border:1px solid var(--border-gold);
+  background:var(--input-bg);color:var(--text);font-family:inherit;font-weight:700;font-size:.83rem;cursor:pointer}
+.mini-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;
+  border:1px solid var(--border);background:var(--card-strong);color:var(--text);
+  font-weight:800;font-size:.82rem;transition:transform .25s var(--ease),border-color .25s;white-space:nowrap}
+.mini-btn:hover{transform:translateY(-2px);border-color:var(--border-gold)}
+.mini-btn.wa{background:linear-gradient(135deg,#22c55e,#128C7E);color:#fff;border-color:transparent}
+.mini-btn.danger:hover{border-color:#EF4444;color:#FCA5A5}
+.row-actions{display:flex;gap:8px;flex-wrap:wrap}
+.order-items{color:var(--muted);font-size:.87rem;white-space:pre-line}
+.quick-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.quick-item{border:1px solid var(--border);border-radius:18px;background:var(--card-strong);padding:16px}
+.quick-item .n{font-weight:800;margin-bottom:2px}
+.quick-item .u{color:var(--muted);font-size:.8rem;direction:ltr;text-align:left;word-break:break-all;margin-bottom:12px}
+@media (max-width:1020px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.quick-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.kpi-grid,.quick-grid{grid-template-columns:1fr}.login-card{padding:34px 24px}}
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
+
+<!-- LOGIN GATE -->
+<div class="login-screen" id="loginView">
+  <div class="login-card">
+    <a class="logo" href="index.html"><span class="logo-mark">ص</span><span>so7ba<span class="dot">.</span></span></a>
+    <h1>Executive Dashboard</h1>
+    <p>Agency command center — sign in with your admin account to view live leads &amp; sandbox orders.</p>
+    <div class="form-err" id="loginError" role="alert"></div>
+    <form id="loginForm" novalidate>
+      <div class="field"><label for="loginEmail">Email</label>
+        <input class="input" id="loginEmail" type="email" autocomplete="username" required placeholder="admin@so7ba.com"></div>
+      <div class="field"><label for="loginPassword">Password</label>
+        <input class="input" id="loginPassword" type="password" autocomplete="current-password" required placeholder="••••••••"></div>
+      <button class="btn btn-gold" id="loginBtn" type="submit" style="width:100%;justify-content:center">Sign In</button>
+    </form>
+    <p class="login-note">Admins only. Create your user in Supabase → Authentication → Users, then sign in here. No data is shown before login.</p>
+  </div>
+</div>
+<!-- APP VIEW (hidden until login) -->
+<div id="appView" hidden>
+  <div class="topbar">
+    <a class="logo" href="index.html"><span class="logo-mark">ص</span><span>so7ba<span class="dot">.</span></span></a>
+    <span class="chip">Executive Dashboard</span>
+    <div class="spacer"></div>
+    <span class="health" id="healthPill"><span class="dot"></span><span id="healthLabel">Checking…</span></span>
+    <span class="muted" id="adminEmail" style="font-weight:700"></span>
+    <a class="mini-btn" href="index.html">View Site ↗</a>
+    <button class="mini-btn danger" id="signOutBtn" type="button">Sign Out</button>
+  </div>
+
+  <div class="shell">
+    <h1 class="page-title">Command Center</h1>
+    <p class="page-sub">100% live from Supabase — every number below is computed from real rows in <b>so7ba_leads</b> &amp; <b>so7ba_demo_orders</b>. Empty database = 0, honestly.</p>
+
+    <div class="kpi-grid">
+      <div class="kpi gold"><div class="lbl">Total Agency Leads</div><div class="num" id="kpiLeads">…</div></div>
+      <div class="kpi"><div class="lbl">New Uncontacted Leads</div><div class="num" id="kpiNew">…</div></div>
+      <div class="kpi green"><div class="lbl">Won Deals</div><div class="num" id="kpiWon">…</div></div>
+      <div class="kpi"><div class="lbl">Live Sandbox Orders</div><div class="num" id="kpiOrders">…</div></div>
+    </div>
+
+    <section class="dash-panel">
+      <div class="head">
+        <h2>Leads &amp; Client Pipeline CRM</h2>
+        <span class="chip" id="leadsCountChip">0 leads</span>
+        <div class="spacer" style="flex:1"></div>
+        <button class="mini-btn" id="refreshLeadsBtn" type="button">↻ Refresh</button>
+      </div>
+      <p class="sub">Real inquiries from the consultation form. Change status inline, delete test rows, or hit WhatsApp for a 1-click personalized follow-up.</p>
+      <div id="leadsEmpty" class="empty-state" hidden>No leads yet. New inquiries from <b>index.html</b> will appear here instantly (Realtime is on).</div>
+      <div class="tbl-wrap" id="leadsWrap" hidden>
+        <table class="tbl">
+          <thead><tr><th>Client</th><th>Phone / WhatsApp</th><th>City · Package</th><th>Notes</th><th>Status</th><th>Received</th><th>Actions</th></tr></thead>
+          <tbody id="leadsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="dash-panel">
+      <div class="head">
+        <h2>Live Sandbox Orders Feed</h2>
+        <span class="live-dot">REALTIME</span>
+        <div class="spacer" style="flex:1"></div>
+        <button class="mini-btn" id="refreshOrdersBtn" type="button">↻ Refresh</button>
+        <button class="mini-btn danger" id="clearOrdersBtn" type="button">Clear Test Orders</button>
+      </div>
+      <p class="sub">Test orders placed from the landing sandbox stream in live via Supabase Realtime. Progress them: pending → preparing → ready → completed.</p>
+      <div id="ordersEmpty" class="empty-state" hidden>No sandbox orders yet. Place one from the <a href="index.html#sandbox" style="color:var(--gold);font-weight:800">Live Sandbox</a> and watch it appear here.</div>
+      <div class="tbl-wrap" id="ordersWrap" hidden>
+        <table class="tbl">
+          <thead><tr><th>Order</th><th>Customer · Table</th><th>Items</th><th>Total</th><th>Status</th><th>Placed</th></tr></thead>
+          <tbody id="ordersBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="dash-panel">
+      <div class="head"><h2>Quick Links &amp; Health Monitor</h2></div>
+      <p class="sub">Official so7ba channels — open in a new tab or copy the link to share everywhere.</p>
+      <div class="quick-grid" id="quickGrid"></div>
+      <p class="muted" style="margin-top:16px;font-size:.88rem" id="healthDetail">Supabase: tsjnjprrvypwsizxgwsc.supabase.co · tables: so7ba_leads, so7ba_demo_orders</p>
+    </section>
+
+    <p class="credit" style="border:none;padding-top:8px">𝑖𝑙𝑠𝑒𝑚𝑜&nbsp; By : SWE : <b>Soliman Abdelfatah</b> · so7ba.</p>
+  </div>
+</div>
+<div class="toast" id="dashToast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.from((c || document).querySelectorAll(s)); };
+  var sb = null;
+  var subscribed = false;
+  var channel = null;
+  var LEAD_STATUSES = ["new", "contacted", "qualified", "won", "archived"];
+  var ORDER_STATUSES = ["pending", "preparing", "ready", "completed", "cancelled"];
+  var SOCIALS = {
+    WhatsApp: "https://wa.me/201553097676",
+    Instagram: "https://www.instagram.com/so7ba.1/",
+    Snapchat: "https://www.snapchat.com/add/so7ba.1",
+    TikTok: "https://www.tiktok.com/@so7ba05",
+    Facebook: "https://www.facebook.com/so7ba05"
+  };
+
+  function getClient() {
+    if (sb) return sb;
+    if (!window.supabase || !window.SO7BA_CONFIG) return null;
+    sb = window.supabase.createClient(window.SO7BA_CONFIG.supabaseUrl, window.SO7BA_CONFIG.supabaseAnonKey);
+    return sb;
+  }
+  function esc(v) {
+    return String(v == null ? "" : v)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function fmtDate(iso) {
+    try { return new Date(iso).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }); }
+    catch (e) { return iso || "—"; }
+  }
+  function setHealth(state, label) {
+    var h = $("#healthPill");
+    if (!h) return;
+    h.className = "health" + (state ? " " + state : "");
+    $("#healthLabel").textContent = label;
+  }
+  function toast(msg, isErr) {
+    var t = $("#dashToast");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.toggle("err", !!isErr);
+    t.classList.add("show");
+    clearTimeout(t._h);
+    t._h = setTimeout(function () { t.classList.remove("show"); }, 4200);
+  }
+  function waClean(phone) {
+    var d = String(phone || "").replace(/\D/g, "");
+    if (d.indexOf("00") === 0) d = d.slice(2);
+    if (d.charAt(0) === "0" && d.length === 11) d = "20" + d.slice(1);
+    if (d.length === 10 && d.charAt(0) === "1") d = "20" + d;
+    return d;
+  }
+  function statusOptions(list, current) {
+    return list.map(function (s) {
+      return '<option value="' + s + '"' + (s === current ? " selected" : "") + ">" + s + "</option>";
+    }).join("");
+  }
+  function itemsText(items) {
+    if (!Array.isArray(items)) return "—";
+    return items.map(function (it) {
+      return (it.qty ? it.qty + " × " : "") + (it.name || "?");
+    }).join("\n") || "—";
+  }
+
+  function renderLeads(leads) {
+    var body = $("#leadsBody");
+    if (!body) return;
+    $("#leadsEmpty").hidden = leads.length > 0;
+    $("#leadsWrap").hidden = leads.length === 0;
+    $("#leadsCountChip").textContent = leads.length + (leads.length === 1 ? " lead" : " leads");
+    body.innerHTML = leads.map(function (l) {
+      var waNum = waClean(l.phone);
+      var greeting = encodeURIComponent(
+        "مرحبًا " + (l.client_name || "") + "! معاك فريق صُحبة 👋 استلمنا طلبك بخصوص " +
+        (l.business_name || "مطعمك/كافيهك") + (l.package ? " (باقة " + l.package + ")" : "") +
+        " وحابين نتابع معاك خطوة بخطوة. مناسب نتكلم دلوقتي؟"
+      );
+      var waHref = waNum ? "https://wa.me/" + waNum + "?text=" + greeting : "#";
+      return "<tr data-id=\"" + esc(l.id) + "\">" +
+        "<td><div class=\"strong\">" + esc(l.client_name) + "</div>" +
+          (l.business_name ? "<div class=\"muted\">" + esc(l.business_name) + "</div>" : "") + "</td>" +
+        "<td dir=\"ltr\" style=\"text-align:left\">" + esc(l.phone || "—") + "</td>" +
+        "<td>" + esc(l.city || "—") + (l.package ? "<div class=\"muted\">" + esc(l.package) + "</div>" : "") + "</td>" +
+        "<td class=\"muted\">" + esc(l.notes || "—") + "</td>" +
+        "<td><select class=\"status-sel lead-status\" data-id=\"" + esc(l.id) + "\">" + statusOptions(LEAD_STATUSES, l.status) + "</select></td>" +
+        "<td class=\"muted\">" + esc(fmtDate(l.created_at)) + "</td>" +
+        "<td><div class=\"row-actions\">" +
+          "<a class=\"mini-btn wa\" href=\"" + waHref + "\" target=\"_blank\" rel=\"noopener\">WhatsApp ↗</a>" +
+          "<button class=\"mini-btn danger lead-delete\" data-id=\"" + esc(l.id) + "\" type=\"button\">Delete</button>" +
+        "</div></td></tr>";
+    }).join("");
+
+    $$(".lead-status", body).forEach(function (sel) {
+      sel.addEventListener("change", async function () {
+        var id = sel.getAttribute("data-id");
+        var client = getClient();
+        if (!client) return;
+        sel.disabled = true;
+        try {
+          var res = await client.from("so7ba_leads").update({ status: sel.value }).eq("id", id);
+          if (res.error) throw res.error;
+          toast("Lead status updated → " + sel.value);
+          loadData();
+        } catch (e) {
+          toast("Could not update status: " + (e.message || e), true);
+          sel.disabled = false;
+        }
+      });
+    });
+    $$(".lead-delete", body).forEach(function (btn) {
+      btn.addEventListener("click", async function () {
+        var id = btn.getAttribute("data-id");
+        if (!window.confirm("Delete this lead? This cannot be undone.")) return;
+        var client = getClient();
+        if (!client) return;
+        btn.disabled = true;
+        try {
+          var res = await client.from("so7ba_leads").delete().eq("id", id);
+          if (res.error) throw res.error;
+          toast("Lead deleted.");
+          loadData();
+        } catch (e) {
+          toast("Could not delete lead: " + (e.message || e), true);
+          btn.disabled = false;
+        }
+      });
+    });
+  }
+  function renderOrders(orders) {
+    var body = $("#ordersBody");
+    if (!body) return;
+    $("#ordersEmpty").hidden = orders.length > 0;
+    $("#ordersWrap").hidden = orders.length === 0;
+    body.innerHTML = orders.map(function (o) {
+      var code = "#" + String(o.id || "").slice(0, 8).toUpperCase();
+      return "<tr data-id=\"" + esc(o.id) + "\">" +
+        "<td class=\"strong\">" + esc(code) + "</td>" +
+        "<td><div class=\"strong\">" + esc(o.customer_name || "—") + "</div>" +
+          "<div class=\"muted\">" + esc(o.table_no || "Takeaway") + "</div></td>" +
+        "<td class=\"order-items\">" + esc(itemsText(o.items)) + "</td>" +
+        "<td class=\"strong\">" + esc(Number(o.total || 0).toLocaleString("en-US")) + " EGP</td>" +
+        "<td><select class=\"status-sel order-status\" data-id=\"" + esc(o.id) + "\">" + statusOptions(ORDER_STATUSES, o.status) + "</select></td>" +
+        "<td class=\"muted\">" + esc(fmtDate(o.created_at)) + "</td></tr>";
+    }).join("");
+
+    $$(".order-status", body).forEach(function (sel) {
+      sel.addEventListener("change", async function () {
+        var id = sel.getAttribute("data-id");
+        var client = getClient();
+        if (!client) return;
+        sel.disabled = true;
+        try {
+          var res = await client.from("so7ba_demo_orders").update({ status: sel.value }).eq("id", id);
+          if (res.error) throw res.error;
+          toast("Order status → " + sel.value);
+          loadData();
+        } catch (e) {
+          toast("Could not update order: " + (e.message || e), true);
+          sel.disabled = false;
+        }
+      });
+    });
+  }
+
+  function renderQuickLinks() {
+    var grid = $("#quickGrid");
+    if (!grid) return;
+    grid.innerHTML = Object.keys(SOCIALS).map(function (name) {
+      var url = SOCIALS[name];
+      return "<div class=\"quick-item\"><div class=\"n\">" + esc(name) + "</div>" +
+        "<div class=\"u\">" + esc(url) + "</div>" +
+        "<div class=\"row-actions\">" +
+          "<a class=\"mini-btn\" href=\"" + esc(url) + "\" target=\"_blank\" rel=\"noopener\">Open ↗</a>" +
+          "<button class=\"mini-btn copy-link\" data-url=\"" + esc(url) + "\" type=\"button\">Copy</button>" +
+        "</div></div>";
+    }).join("");
+    $$(".copy-link", grid).forEach(function (btn) {
+      btn.addEventListener("click", async function () {
+        var url = btn.getAttribute("data-url");
+        try {
+          await navigator.clipboard.writeText(url);
+          toast("Copied: " + url);
+        } catch (e) {
+          toast(url, false);
+        }
+      });
+    });
+  }
+
+  async function loadData() {
+    var client = getClient();
+    if (!client) { setHealth("bad", "Supabase Unavailable"); return; }
+    try {
+      var leadsRes = await client.from("so7ba_leads").select("*").order("created_at", { ascending: false }).limit(200);
+      var ordersRes = await client.from("so7ba_demo_orders").select("*").order("created_at", { ascending: false }).limit(100);
+      if (leadsRes.error) throw leadsRes.error;
+      if (ordersRes.error) throw ordersRes.error;
+      var leads = leadsRes.data || [];
+      var orders = ordersRes.data || [];
+      $("#kpiLeads").textContent = String(leads.length);
+      $("#kpiNew").textContent = String(leads.filter(function (l) { return l.status === "new"; }).length);
+      $("#kpiWon").textContent = String(leads.filter(function (l) { return l.status === "won"; }).length);
+      $("#kpiOrders").textContent = String(orders.length);
+      renderLeads(leads);
+      renderOrders(orders);
+      setHealth("ok", "Connected");
+      $("#healthDetail").textContent = "Supabase: tsjnjprrvypwsizxgwsc.supabase.co · tables: so7ba_leads (" + leads.length + "), so7ba_demo_orders (" + orders.length + ")";
+    } catch (e) {
+      setHealth("bad", "Connection Error");
+      toast("Failed to load data: " + (e.message || e), true);
+    }
+  }
+  function subscribeRealtime() {
+    var client = getClient();
+    if (!client || subscribed) return;
+    try {
+      channel = client.channel("so7ba-dashboard");
+      channel.on("postgres_changes", { event: "*", schema: "public", table: "so7ba_demo_orders" }, function () { loadData(); });
+      channel.on("postgres_changes", { event: "*", schema: "public", table: "so7ba_leads" }, function () { loadData(); });
+      channel.subscribe(function (status) {
+        if (status === "SUBSCRIBED") { subscribed = true; setHealth("ok", "Connected · Live"); }
+      });
+    } catch (e) { /* polling via Refresh still works */ }
+  }
+
+  function showApp(email) {
+    $("#loginView").hidden = true;
+    $("#appView").hidden = false;
+    var em = $("#adminEmail");
+    if (em) em.textContent = email || "";
+    renderQuickLinks();
+    loadData();
+    subscribeRealtime();
+  }
+  function showLogin() {
+    $("#appView").hidden = true;
+    $("#loginView").hidden = false;
+    try { if (channel) getClient().removeChannel(channel); } catch (e) {}
+    channel = null;
+    subscribed = false;
+  }
+
+  var loginForm = $("#loginForm");
+  if (loginForm) loginForm.addEventListener("submit", async function (ev) {
+    ev.preventDefault();
+    var btn = $("#loginBtn");
+    var errBox = $("#loginError");
+    var email = $("#loginEmail").value.trim();
+    var password = $("#loginPassword").value;
+    errBox.classList.remove("show");
+    btn.disabled = true;
+    btn.textContent = "Signing in…";
+    try {
+      var client = getClient();
+      if (!client) throw new Error("Supabase client unavailable (check connection / CDN).");
+      var res = await client.auth.signInWithPassword({ email: email, password: password });
+      if (res.error) throw res.error;
+      showApp(res.data && res.data.user ? res.data.user.email : email);
+    } catch (e) {
+      errBox.textContent = "Sign-in failed: " + (e.message || e);
+      errBox.classList.add("show");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Sign In";
+    }
+  });
+
+  var signOutBtn = $("#signOutBtn");
+  if (signOutBtn) signOutBtn.addEventListener("click", async function () {
+    try {
+      var client = getClient();
+      if (client) await client.auth.signOut();
+    } catch (e) { /* still show login */ }
+    showLogin();
+  });
+
+  var refreshLeadsBtn = $("#refreshLeadsBtn");
+  if (refreshLeadsBtn) refreshLeadsBtn.addEventListener("click", loadData);
+  var refreshOrdersBtn = $("#refreshOrdersBtn");
+  if (refreshOrdersBtn) refreshOrdersBtn.addEventListener("click", loadData);
+  var clearOrdersBtn = $("#clearOrdersBtn");
+  if (clearOrdersBtn) clearOrdersBtn.addEventListener("click", async function () {
+    if (!window.confirm("Clear ALL sandbox test orders?")) return;
+    var client = getClient();
+    if (!client) return;
+    clearOrdersBtn.disabled = true;
+    try {
+      var res = await client.from("so7ba_demo_orders").delete().neq("id", "00000000-0000-0000-0000-000000000000");
+      if (res.error) throw res.error;
+      toast("Test orders cleared.");
+      loadData();
+    } catch (e) {
+      toast("Could not clear orders: " + (e.message || e), true);
+    } finally {
+      clearOrdersBtn.disabled = false;
+    }
+  });
+
+  /* ---------- init: restore session if present ---------- */
+  (async function init() {
+    renderQuickLinks();
+    var client = getClient();
+    if (!client) { setHealth("bad", "Supabase Unavailable"); return; }
+    try {
+      var sess = await client.auth.getSession();
+      var user = sess && sess.data && sess.data.session ? sess.data.session.user : null;
+      if (user) showApp(user.email);
+    } catch (e) { /* stay on login */ }
+    try {
+      client.auth.onAuthStateChange(function (event) {
+        if (event === "SIGNED_OUT") showLogin();
+      });
+    } catch (e) { /* noop */ }
+  })();
+})();
+</script>
+</body>
+</html>

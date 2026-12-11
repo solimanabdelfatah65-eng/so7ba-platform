@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صُحبة so7ba | منصة طلبات ذكية للمطاعم والكافيهات</title>
+<meta name="description" content="صُحبة so7ba — منصة طلبات ذكية فاخرة للمطاعم والكافيهات: منيو QR، كاشير ومطبخ متزامنان لحظيًا، وبدون عمولات تطبيقات التوصيل.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+.mobile-menu{display:none;position:fixed;top:86px;inset-inline:4%;z-index:99;padding:18px;border-radius:22px;
+  background:var(--nav-bg);border:1px solid var(--border);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:var(--shadow)}
+.mobile-menu.open{display:grid;gap:6px}
+.mobile-menu a{padding:12px 16px;border-radius:14px;font-weight:800}
+.mobile-menu a:hover{background:var(--card-strong)}
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
+
+<!-- ================= NAVBAR ================= -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#top" aria-label="so7ba home">
+      <span class="logo-mark">ص</span>
+      <span>so7ba<span class="dot">.</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#why" data-i18n="nav_why">لماذا صُحبة؟</a>
+      <a href="#calculator" data-i18n="nav_calc">حاسبة الأرباح</a>
+      <a href="#sandbox" data-i18n="nav_sandbox">التجربة الحية</a>
+      <a href="#pricing" data-i18n="nav_pricing">الباقات</a>
+      <a href="#contact" data-i18n="nav_contact">تواصل معنا</a>
+    </nav>
+    <div class="socials" aria-label="so7ba socials">
+      <a class="soc soc-wa" href="https://wa.me/201553097676" target="_blank" rel="noopener" aria-label="WhatsApp" data-wa-generic><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+      <a class="soc soc-ig" href="https://www.instagram.com/so7ba.1/" target="_blank" rel="noopener" aria-label="Instagram @so7ba.1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+      <a class="soc soc-snap" href="https://www.snapchat.com/add/so7ba.1" target="_blank" rel="noopener" aria-label="Snapchat @so7ba.1"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.36-1.333.81-.09.224-.061.524.12.868l.015.015c.06.136 1.526 3.475 4.791 4.014.255.044.435.27.42.509 0 .075-.015.149-.045.225-.24.569-1.273.988-3.146 1.271-.059.091-.12.375-.164.57-.029.179-.074.36-.134.553-.076.271-.27.405-.555.405h-.03c-.135 0-.313-.031-.538-.074-.36-.075-.765-.135-1.273-.135-.3 0-.599.015-.913.074-.6.104-1.123.464-1.723.884-.853.599-1.826 1.288-3.294 1.288-.06 0-.119-.015-.18-.015h-.149c-1.468 0-2.427-.675-3.279-1.288-.599-.42-1.107-.779-1.707-.884-.314-.045-.629-.074-.928-.074-.54 0-.958.089-1.272.149-.211.043-.391.074-.54.074-.374 0-.523-.224-.583-.42-.061-.192-.09-.389-.135-.567-.046-.181-.105-.494-.166-.57-1.918-.222-2.95-.642-3.189-1.226-.031-.063-.052-.15-.055-.225-.015-.243.165-.465.42-.509 3.264-.54 4.73-3.879 4.791-4.02l.016-.029c.18-.345.224-.645.119-.869-.195-.434-.884-.658-1.332-.809-.121-.029-.24-.074-.346-.119-1.107-.435-1.257-.93-1.197-1.273.09-.479.674-.793 1.168-.793.146 0 .27.029.383.074.42.194.789.3 1.104.3.234 0 .384-.06.465-.105l-.046-.569c-.098-1.626-.225-3.651.307-4.837C7.392 1.077 10.739.807 11.727.807l.419-.015h.06z"/></svg></a>
+      <a class="soc soc-tt" href="https://www.tiktok.com/@so7ba05" target="_blank" rel="noopener" aria-label="TikTok @so7ba05"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+      <a class="soc soc-fb" href="https://www.facebook.com/so7ba05" target="_blank" rel="noopener" aria-label="Facebook so7ba05"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+    </div>
+    <div class="nav-tools">
+      <button class="icon-btn lang-toggle" id="langToggle" type="button" aria-label="Switch language">EN</button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme"></button>
+      <a class="btn btn-wa nav-cta" href="https://wa.me/201553097676" target="_blank" rel="noopener" data-wa-generic>
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        <span data-i18n="nav_wa">تواصل واتساب</span>
+      </a>
+      <button class="icon-btn burger" id="burgerBtn" type="button" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<nav class="mobile-menu" id="mobileMenu" aria-label="Mobile sections">
+  <a href="#why" data-i18n="nav_why">لماذا صُحبة؟</a>
+  <a href="#calculator" data-i18n="nav_calc">حاسبة الأرباح</a>
+  <a href="#sandbox" data-i18n="nav_sandbox">التجربة الحية</a>
+  <a href="#pricing" data-i18n="nav_pricing">الباقات</a>
+  <a href="#contact" data-i18n="nav_contact">تواصل معنا</a>
+</nav>
+<main id="top">
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="kicker hero-badge" data-hero data-i18n="hero_badge">منصة طلبات ذكية للمطاعم والكافيهات</div>
+    <h1 data-hero data-i18n="hero_title">حوّل مطعمك أو كافيهك إلى علامة رقمية تضاعف مبيعاتك وتلغي عمولات التطبيقات</h1>
+    <p class="sub" data-hero data-i18n="hero_sub">منيو QR فاخر بهوية علامتك، طلبات من الطاولات في 10 ثوانٍ، شاشة كاشير ومطبخ متزامنة لحظة بلحظة — بدون عمولة 30% لشركات التوصيل، وكل جنيه من مبيعاتك يرجع لك.</p>
+    <div class="hero-ctas" data-hero>
+      <a class="btn btn-wa" href="https://wa.me/201553097676" target="_blank" rel="noopener" data-wa-generic>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        <span data-i18n="hero_cta_wa">احجز استشارتك واتساب مجانًا</span>
+      </a>
+      <a class="btn btn-ghost" href="#sandbox"><span data-i18n="hero_cta_sandbox">جرّب النظام لايف</span></a>
+    </div>
+    <a class="hero-phone" href="https://wa.me/201553097676" target="_blank" rel="noopener" data-wa-generic>
+      <span data-i18n="hero_call">أو راسلنا مباشرة:</span> <b>+20 155 309 7676</b>
+    </a>
+
+    <div class="hero-stage" data-hero>
+      <div class="devices" id="devicesStage">
+        <div class="device device-phone">
+          <div class="device-head">
+            <span class="t" data-i18n="phone_menu_title">منيو طاولتك الذكي</span>
+            <span class="chip green" data-i18n="phone_table">طاولة ٤</span>
+          </div>
+          <div id="heroMenuRows"></div>
+        </div>
+        <div class="device device-kds">
+          <div class="device-head">
+            <span class="t" data-i18n="cashier_title">شاشة الكاشير والمطبخ</span>
+            <span class="live-dot" data-i18n="live">مباشر</span>
+          </div>
+          <div class="kds-order">
+            <div class="top"><b data-i18n="phone_table">طاولة ٤</b><span class="chip" data-i18n="prep_status">قيد التحضير</span></div>
+            <ul><li><span>برجر صُحبة الخاص ×1</span><span>145</span></li><li><span>لاتيه مثلج ×2</span><span>110</span></li></ul>
+          </div>
+          <div class="kds-order">
+            <div class="top"><b>Takeaway</b><span class="chip green" data-i18n="live">مباشر</span></div>
+            <ul><li><span>بيتزا مارغريتا ×1</span><span>120</span></li></ul>
+          </div>
+        </div>
+      </div>
+      <p class="sync-note" data-i18n="sync_note">الطلب يصل فورًا إلى شاشة الكاشير والمطبخ — بدون وسيط وبدون عمولة</p>
+      <div class="stat-strip">
+        <span class="stat-chip"><b>0%</b> <span data-i18n="stat1">عمولة التطبيقات</span></span>
+        <span class="stat-chip"><b>+28%</b> <span data-i18n="stat2">متوسط زيادة قيمة الطلب</span></span>
+        <span class="stat-chip"><b>10</b> <span data-i18n="stat3">ثوانٍ لطلب الطاولة</span></span>
+        <span class="stat-chip"><b>24/7</b> <span data-i18n="stat4">دعم هندسي مباشر</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ================= WHY / BENTO ================= -->
+<section id="why">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="kicker" data-i18n="why_kicker">لماذا صُحبة؟</span>
+      <h2 data-i18n="why_title">كل ما يحتاجه مطعمك لينمو… في مكان واحد</h2>
+      <p data-i18n="why_sub">صُممت صُحبة من الصفر لأصحاب المطاعم والكافيهات: تقنية فاخرة بهوية علامتك، تشغيل لحظي، ودعم بشري حقيقي.</p>
+    </div>
+    <div class="bento">
+      <article class="bento-card wide" data-reveal>
+        <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <h3 data-i18n="b1t">صفر عمولات توصيل</h3>
+        <p data-i18n="b1p">كل طلب من قناتك الخاصة يعني 0% عمولة — مقابل 25–30% تذهب لشركات التوصيل على كل طلب. وفّر عشرات الآلاف شهريًا وأعد استثمارها في مطعمك.</p>
+        <div class="mini-bars" aria-hidden="true"><i style="height:38%"></i><i style="height:52%"></i><i style="height:64%"></i><i class="em" style="height:82%"></i><i class="em" style="height:100%"></i></div>
+      </article>
+      <article class="bento-card" data-reveal>
+        <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg></div>
+        <h3 data-i18n="b2t">طلب QR من الطاولة في 10 ثوانٍ</h3>
+        <p data-i18n="b2p">العميل يمسح الـQR، يتصفح المنيو بهوية مطعمك، ويطلب بنفسه. لا قوائم ورقية، لا انتظار للنادل، لا أخطاء طلب.</p>
+      </article>
+      <article class="bento-card" data-reveal>
+        <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h3 data-i18n="b3t">مزامنة الكاشير والمطبخ KDS لحظيًا</h3>
+        <p data-i18n="b3p">كل طلب يظهر فورًا على شاشة الكاشير وشاشة المطبخ مع تحديث الحالة: قيد التحضير ← جاهز ← تم التسليم.</p>
+      </article>
+      <article class="bento-card" data-reveal>
+        <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg></div>
+        <h3 data-i18n="b4t">Upselling ذكي يرفع قيمة الفاتورة</h3>
+        <div class="bento-big gold" data-i18n="b4big">+28%</div>
+        <p data-i18n="b4p">اقتراحات ذكية داخل المنيو (إضافات ومشروبات وحلويات) ترفع متوسط قيمة الطلب.</p>
+      </article>
+      <article class="bento-card" data-reveal>
+        <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3l-6.1 3.3 1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div>
+        <h3 data-i18n="b5t">هوية بصرية مصممة خصيصًا لك</h3>
+        <p data-i18n="b5p">لا قوالب رخيصة جاهزة. منيو وتجربة طلب مصممة بألوان وشخصية مطعمك بالكامل.</p>
+      </article>
+      <article class="bento-card wide" data-reveal>
+        <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+        <h3 data-i18n="b6t">دعم هندسي مباشر 24/7</h3>
+        <p data-i18n="b6p">فريق هندسي حقيقي يرد عليك على واتساب في أي وقت — تحديثات وتعديلات بدون وسطاء.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- ================= CALCULATOR ================= -->
+<section id="calculator">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="kicker" data-i18n="calc_kicker">حاسبة الأرباح</span>
+      <h2 data-i18n="calc_title">احسب كم توفّر كل شهر</h2>
+      <p data-i18n="calc_sub">حرّك المنزلقات واكتشف حجم العمولات التي تدفعها اليوم لشركات التوصيل — وكم ستوفّر مع صُحبة.</p>
+    </div>
+    <div class="calc-card" data-reveal>
+      <div class="calc-grid">
+        <div>
+          <div class="slider-block">
+            <div class="row"><label for="calcOrders" data-i18n="calc_orders">عدد الطلبات اليومية عبر التطبيقات</label><span class="slider-val" id="calcOrdersVal">0</span></div>
+            <input type="range" id="calcOrders" min="5" max="500" step="5" value="80">
+          </div>
+          <div class="slider-block">
+            <div class="row"><label for="calcCheck" data-i18n="calc_check">متوسط قيمة الطلب (جنيه)</label><span class="slider-val" id="calcCheckVal">0</span></div>
+            <input type="range" id="calcCheck" min="30" max="800" step="10" value="180">
+          </div>
+          <p style="color:var(--muted);font-size:.92rem" data-i18n="calc_note">بافتراض عمولة 25% (الحقيقة 25–30%). مع صُحبة تدفع رسوم منصة ثابتة صغيرة فقط.</p>
+        </div>
+        <div>
+          <div class="calc-results">
+            <div class="calc-result"><div class="lbl" data-i18n="calc_monthly_fee">عمولات التطبيقات شهريًا (25%)</div><div class="num" id="calcMonthlyFee">0</div></div>
+            <div class="calc-result"><div class="lbl" data-i18n="calc_yearly_fee">عمولات التطبيقات سنويًا (25%)</div><div class="num" id="calcYearlyFee">0</div></div>
+            <div class="calc-result hero-num"><div class="lbl" data-i18n="calc_save_monthly">توفيرك الشهري مع صُحبة</div><div class="num" id="calcSaveMonthly">0</div></div>
+            <div class="calc-result hero-num"><div class="lbl" data-i18n="calc_save_yearly">توفيرك السنوي مع صُحبة</div><div class="num" id="calcSaveYearly">0</div></div>
+          </div>
+          <a class="btn btn-wa" id="calcWa" href="https://wa.me/201553097676" target="_blank" rel="noopener" style="width:100%;justify-content:center;margin-top:18px">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            <span data-i18n="calc_cta">أرسل الحسبة دي لواتساب صُحبة</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ================= SANDBOX ================= -->
+<section id="sandbox">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="kicker" data-i18n="sb_kicker">تجربة الأمثلة الحية</span>
+      <h2 data-i18n="sb_title">جرّب نظام الطلب بنفسك</h2>
+      <p data-i18n="sb_sub">أضف أصنافًا إلى السلة وأرسل طلبًا تجريبيًا حقيقيًا — سيظهر فورًا في لوحة تحكم صُحبة التنفيذية.</p>
+    </div>
+    <div class="sandbox-grid">
+      <div class="panel" data-reveal>
+        <h3 data-i18n="sb_menu_title">منيو التجربة</h3>
+        <p class="hint">so7ba Demo Menu</p>
+        <div id="sandboxMenu"></div>
+      </div>
+      <div class="panel" data-reveal>
+        <h3 data-i18n="sb_cart_title">سلة الطلب</h3>
+        <form id="orderForm" novalidate>
+          <div id="cartLines"></div>
+          <div class="form-row" style="margin-top:14px">
+            <div class="field"><label for="orderName" data-i18n="sb_name">الاسم لطلبك التجريبي</label>
+              <input class="input" id="orderName" type="text" data-i18n-ph="sb_name_ph" placeholder="مثال: أحمد"></div>
+            <div class="field"><label for="orderTable" data-i18n="sb_table">رقم الطاولة</label>
+              <input class="input" id="orderTable" type="text" data-i18n-ph="sb_table_ph" placeholder="مثال: ٤ أو Takeaway"></div>
+          </div>
+          <div class="cart-total"><span data-i18n="sb_total">الإجمالي</span><span class="amt" id="cartTotalAmt">0</span></div>
+          <button class="btn btn-gold" id="orderSubmitBtn" type="submit" style="width:100%;justify-content:center;margin-top:10px">
+            <span data-i18n="sb_submit">إرسال الطلب التجريبي</span>
+          </button>
+        </form>
+        <div class="ticket" id="orderTicket">
+          <div class="ok">✓</div>
+          <h3 data-i18n="ticket_title">تم استلام طلبك بنجاح!</h3>
+          <p style="color:var(--muted)" data-i18n="ticket_sub">هذا طلب تجريبي حقيقي حُفظ في Supabase وظهر في اللوحة التنفيذية.</p>
+          <code><span data-i18n="ticket_code">رقم الطلب</span> <span id="ticketCode">#—</span></code>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ================= PRICING ================= -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="kicker" data-i18n="pricing_kicker">باقات صُحبة</span>
+      <h2 data-i18n="pricing_title">باقات واضحة بدون مفاجآت</h2>
+      <p data-i18n="pricing_sub">اختر الباقة المناسبة لمرحلتك — وكلها بدون أي عمولة على المبيعات.</p>
+    </div>
+    <div class="pricing">
+      <article class="plan" data-reveal>
+        <h3 data-i18n="p1_name">Starter QR</h3>
+        <p class="desc" data-i18n="p1_desc">للكافيهات والمطاعم الصغيرة اللي بتبدأ رقميًا</p>
+        <div class="price">499 <small data-i18n="per_month">/ شهريًا</small></div>
+        <ul>
+          <li data-i18n="p1_f1">منيو QR بهوية مطعمك (حتى 40 صنف)</li>
+          <li data-i18n="p1_f2">طلب ذاتي من الطاولة بدون تسجيل</li>
+          <li data-i18n="p1_f3">لوحة كاشير أساسية + إشعارات واتساب</li>
+          <li data-i18n="p1_f4">ربط نطاق فرعي مجاني</li>
+          <li data-i18n="p1_f5">دعم واتساب (أيام العمل)</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://wa.me/201553097676" target="_blank" rel="noopener" data-wa-package="Starter QR" style="justify-content:center;width:100%"><span data-i18n="p_cta">ابدأ عبر واتساب</span></a>
+      </article>
+      <article class="plan popular" data-reveal>
+        <span class="plan-badge" data-i18n="p_popular">الأكثر شعبية</span>
+        <h3 data-i18n="p2_name">Growth Pro</h3>
+        <p class="desc" data-i18n="p2_desc">للمطاعم والكافيهات النامية اللي عايزة تضاعف مبيعاتها</p>
+        <div class="price">999 <small data-i18n="per_month">/ شهريًا</small></div>
+        <ul>
+          <li data-i18n="p2_f1">كل مميزات Starter بدون حدود أصناف</li>
+          <li data-i18n="p2_f2">شاشة مطبخ KDS لحظية + حالات الطلب</li>
+          <li data-i18n="p2_f3">Upselling ذكي (إضافات واقتراحات)</li>
+          <li data-i18n="p2_f4">تقارير مبيعات وأكثر الأصناف طلبًا</li>
+          <li data-i18n="p2_f5">نطاق مخصص كامل بهوية علامتك</li>
+          <li data-i18n="p2_f6">دعم أولوية 24/7</li>
+        </ul>
+        <a class="btn btn-wa" href="https://wa.me/201553097676" target="_blank" rel="noopener" data-wa-package="Growth Pro" style="justify-content:center;width:100%"><span data-i18n="p_cta">ابدأ عبر واتساب</span></a>
+      </article>
+      <article class="plan" data-reveal>
+        <h3 data-i18n="p3_name">Enterprise Multi-Branch</h3>
+        <p class="desc" data-i18n="p3_desc">للسلاسل والفروع المتعددة</p>
+        <div class="price"><span data-i18n="custom">حسب المشروع</span></div>
+        <ul>
+          <li data-i18n="p3_f1">كل مميزات Growth Pro لجميع الفروع</li>
+          <li data-i18n="p3_f2">لوحة تحكم موحدة لكل الفروع</li>
+          <li data-i18n="p3_f3">صلاحيات وأدوار للفريق (Roles)</li>
+          <li data-i18n="p3_f4">تكامل مع أنظمة POS الحالية</li>
+          <li data-i18n="p3_f5">مدير حساب مخصص + SLA</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://wa.me/201553097676" target="_blank" rel="noopener" data-wa-package="Enterprise Multi-Branch" style="justify-content:center;width:100%"><span data-i18n="p_cta">ابدأ عبر واتساب</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="kicker" data-i18n="contact_kicker">تواصل مع صُحبة</span>
+      <h2 data-i18n="contact_title">كل قنواتنا الرسمية في مكان واحد</h2>
+      <p data-i18n="contact_sub">اختر القناة اللي تريّحك — فريقنا يرد على واتساب وكل المنصات.</p>
+    </div>
+    <div class="contact-grid">
+      <div data-reveal>
+        <div class="hub-list">
+          <a class="hub-card" href="https://wa.me/201553097676" target="_blank" rel="noopener" data-wa-generic>
+            <span class="hub-ic wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></span>
+            <span><div class="h1" data-i18n="hub_wa_t">واتساب مباشر</div><div class="h2" data-i18n="hub_wa_s">أسرع رد — +20 155 309 7676</div></span>
+            <span class="go">↗</span>
+          </a>
+          <a class="hub-card" href="https://www.instagram.com/so7ba.1/" target="_blank" rel="noopener">
+            <span class="hub-ic ig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></span>
+            <span><div class="h1" data-i18n="hub_ig_t">إنستجرام</div><div class="h2">@so7ba.1</div></span>
+            <span class="go">↗</span>
+          </a>
+          <a class="hub-card" href="https://www.snapchat.com/add/so7ba.1" target="_blank" rel="noopener">
+            <span class="hub-ic snap"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.36-1.333.81-.09.224-.061.524.12.868l.015.015c.06.136 1.526 3.475 4.791 4.014.255.044.435.27.42.509 0 .075-.015.149-.045.225-.24.569-1.273.988-3.146 1.271-.059.091-.12.375-.164.57-.029.179-.074.36-.134.553-.076.271-.27.405-.555.405h-.03c-.135 0-.313-.031-.538-.074-.36-.075-.765-.135-1.273-.135-.3 0-.599.015-.913.074-.6.104-1.123.464-1.723.884-.853.599-1.826 1.288-3.294 1.288-.06 0-.119-.015-.18-.015h-.149c-1.468 0-2.427-.675-3.279-1.288-.599-.42-1.107-.779-1.707-.884-.314-.045-.629-.074-.928-.074-.54 0-.958.089-1.272.149-.211.043-.391.074-.54.074-.374 0-.523-.224-.583-.42-.061-.192-.09-.389-.135-.567-.046-.181-.105-.494-.166-.57-1.918-.222-2.95-.642-3.189-1.226-.031-.063-.052-.15-.055-.225-.015-.243.165-.465.42-.509 3.264-.54 4.73-3.879 4.791-4.02l.016-.029c.18-.345.224-.645.119-.869-.195-.434-.884-.658-1.332-.809-.121-.029-.24-.074-.346-.119-1.107-.435-1.257-.93-1.197-1.273.09-.479.674-.793 1.168-.793.146 0 .27.029.383.074.42.194.789.3 1.104.3.234 0 .384-.06.465-.105l-.046-.569c-.098-1.626-.225-3.651.307-4.837C7.392 1.077 10.739.807 11.727.807l.419-.015h.06z"/></svg></span>
+            <span><div class="h1" data-i18n="hub_snap_t">سناب شات</div><div class="h2">@so7ba.1</div></span>
+            <span class="go">↗</span>
+          </a>
+          <a class="hub-card" href="https://www.tiktok.com/@so7ba05" target="_blank" rel="noopener">
+            <span class="hub-ic tt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span>
+            <span><div class="h1" data-i18n="hub_tt_t">تيك توك</div><div class="h2">@so7ba05</div></span>
+            <span class="go">↗</span>
+          </a>
+          <a class="hub-card" href="https://www.facebook.com/so7ba05" target="_blank" rel="noopener">
+            <span class="hub-ic fb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></span>
+            <span><div class="h1" data-i18n="hub_fb_t">فيسبوك</div><div class="h2">so7ba05</div></span>
+            <span class="go">↗</span>
+          </a>
+        </div>
+      </div>
+      <div class="panel" data-reveal>
+        <h3 data-i18n="form_title">احجز استشارتك المجانية</h3>
+        <p class="hint">so7ba — Free Consultation</p>
+        <form id="leadForm" novalidate>
+          <div class="form-row">
+            <div class="field"><label for="leadName" data-i18n="f_name">الاسم</label>
+              <input class="input" id="leadName" type="text" required></div>
+            <div class="field"><label for="leadBusiness" data-i18n="f_biz">اسم المطعم / الكافيه</label>
+              <input class="input" id="leadBusiness" type="text"></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="leadPhone" data-i18n="f_phone">رقم واتساب</label>
+              <input class="input" id="leadPhone" type="tel" required dir="ltr" style="text-align:start"></div>
+            <div class="field"><label for="leadCity" data-i18n="f_city">المدينة</label>
+              <input class="input" id="leadCity" type="text"></div>
+          </div>
+          <div class="field"><label for="leadPackage" data-i18n="f_pkg">الباقة المهتم بها</label>
+            <select class="input" id="leadPackage">
+              <option value="" data-i18n="pkg_none">لسّا بقيّم…</option>
+              <option value="Starter QR">Starter QR</option>
+              <option value="Growth Pro">Growth Pro</option>
+              <option value="Enterprise Multi-Branch">Enterprise Multi-Branch</option>
+            </select></div>
+          <div class="field"><label for="leadNotes" data-i18n="f_notes">أي تفاصيل إضافية؟ (اختياري)</label>
+            <textarea class="input" id="leadNotes" data-i18n-ph="f_notes_ph" placeholder="مثال: عندنا فرعين في القاهرة، محتاجين منيو QR وشاشة مطبخ…"></textarea></div>
+          <button class="btn btn-wa" id="leadSubmitBtn" type="submit" style="width:100%;justify-content:center">
+            <span data-i18n="f_submit">إرسال طلب الاستشارة</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ================= FOOTER ================= -->
+</main>
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="#top"><span class="logo-mark">ص</span><span>so7ba<span class="dot">.</span></span></a>
+        <p class="footer-tag" data-i18n="footer_tag">منصة طلبات ذكية فاخرة للمطاعم والكافيهات — منيو QR، كاشير ومطبخ متزامنان، وبدون أي عمولة توصيل.</p>
+        <div class="socials">
+          <a class="soc soc-wa" href="https://wa.me/201553097676" target="_blank" rel="noopener" aria-label="WhatsApp" data-wa-generic><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+          <a class="soc soc-ig" href="https://www.instagram.com/so7ba.1/" target="_blank" rel="noopener" aria-label="Instagram @so7ba.1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a class="soc soc-snap" href="https://www.snapchat.com/add/so7ba.1" target="_blank" rel="noopener" aria-label="Snapchat @so7ba.1"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.36-1.333.81-.09.224-.061.524.12.868l.015.015c.06.136 1.526 3.475 4.791 4.014.255.044.435.27.42.509 0 .075-.015.149-.045.225-.24.569-1.273.988-3.146 1.271-.059.091-.12.375-.164.57-.029.179-.074.36-.134.553-.076.271-.27.405-.555.405h-.03c-.135 0-.313-.031-.538-.074-.36-.075-.765-.135-1.273-.135-.3 0-.599.015-.913.074-.6.104-1.123.464-1.723.884-.853.599-1.826 1.288-3.294 1.288-.06 0-.119-.015-.18-.015h-.149c-1.468 0-2.427-.675-3.279-1.288-.599-.42-1.107-.779-1.707-.884-.314-.045-.629-.074-.928-.074-.54 0-.958.089-1.272.149-.211.043-.391.074-.54.074-.374 0-.523-.224-.583-.42-.061-.192-.09-.389-.135-.567-.046-.181-.105-.494-.166-.57-1.918-.222-2.95-.642-3.189-1.226-.031-.063-.052-.15-.055-.225-.015-.243.165-.465.42-.509 3.264-.54 4.73-3.879 4.791-4.02l.016-.029c.18-.345.224-.645.119-.869-.195-.434-.884-.658-1.332-.809-.121-.029-.24-.074-.346-.119-1.107-.435-1.257-.93-1.197-1.273.09-.479.674-.793 1.168-.793.146 0 .27.029.383.074.42.194.789.3 1.104.3.234 0 .384-.06.465-.105l-.046-.569c-.098-1.626-.225-3.651.307-4.837C7.392 1.077 10.739.807 11.727.807l.419-.015h.06z"/></svg></a>
+          <a class="soc soc-tt" href="https://www.tiktok.com/@so7ba05" target="_blank" rel="noopener" aria-label="TikTok @so7ba05"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+          <a class="soc soc-fb" href="https://www.facebook.com/so7ba05" target="_blank" rel="noopener" aria-label="Facebook so7ba05"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4 data-i18n="footer_links">روابط سريعة</h4>
+        <a href="#why" data-i18n="nav_why">لماذا صُحبة؟</a>
+        <a href="#calculator" data-i18n="nav_calc">حاسبة الأرباح</a>
+        <a href="#sandbox" data-i18n="nav_sandbox">التجربة الحية</a>
+        <a href="#pricing" data-i18n="nav_pricing">الباقات</a>
+        <a href="dashboard.html">Executive Dashboard</a>
+      </div>
+      <div>
+        <h4 data-i18n="footer_follow">تابعنا</h4>
+        <a href="https://wa.me/201553097676" target="_blank" rel="noopener" data-wa-generic>WhatsApp · +20 155 309 7676</a>
+        <a href="https://www.instagram.com/so7ba.1/" target="_blank" rel="noopener">Instagram · @so7ba.1</a>
+        <a href="https://www.snapchat.com/add/so7ba.1" target="_blank" rel="noopener">Snapchat · @so7ba.1</a>
+        <a href="https://www.tiktok.com/@so7ba05" target="_blank" rel="noopener">TikTok · @so7ba05</a>
+        <a href="https://www.facebook.com/so7ba05" target="_blank" rel="noopener">Facebook · so7ba05</a>
+      </div>
+    </div>
+    <p class="credit">𝑖𝑙𝑠𝑒𝑚𝑜&nbsp; By : SWE : <b>Soliman Abdelfatah</b> · so7ba.</p>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/201553097676" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-wa-generic>
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+</a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
