@@ -108,7 +108,7 @@ body{font-family:var(--font-en)}
 
   <div class="shell">
     <h1 class="page-title">Command Center</h1>
-    <p class="page-sub">100% live from Supabase — every number below is computed from real rows in <b>so7ba_leads</b> &amp; <b>so7ba_demo_orders</b>. Empty database = 0, honestly.</p>
+    <p class="page-sub">100% live from Supabase — every number below is computed from real rows in <b>so7ba.leads</b> &amp; <b>so7ba.demo_orders</b>. Empty database = 0, honestly.</p>
 
     <div class="kpi-grid">
       <div class="kpi gold"><div class="lbl">Total Agency Leads</div><div class="num" id="kpiLeads">…</div></div>
@@ -156,7 +156,7 @@ body{font-family:var(--font-en)}
       <div class="head"><h2>Quick Links &amp; Health Monitor</h2></div>
       <p class="sub">Official so7ba channels — open in a new tab or copy the link to share everywhere.</p>
       <div class="quick-grid" id="quickGrid"></div>
-      <p class="muted" style="margin-top:16px;font-size:.88rem" id="healthDetail">Supabase: tsjnjprrvypwsizxgwsc.supabase.co · tables: so7ba_leads, so7ba_demo_orders</p>
+      <p class="muted" style="margin-top:16px;font-size:.88rem" id="healthDetail">Supabase: tsjnjprrvypwsizxgwsc.supabase.co · schema: so7ba · tables: leads, demo_orders</p>
     </section>
 
     <p class="credit" style="border:none;padding-top:8px">𝑖𝑙𝑠𝑒𝑚𝑜&nbsp; By : SWE : <b>Soliman Abdelfatah</b> · so7ba.</p>
@@ -186,7 +186,7 @@ body{font-family:var(--font-en)}
   function getClient() {
     if (sb) return sb;
     if (!window.supabase || !window.SO7BA_CONFIG) return null;
-    sb = window.supabase.createClient(window.SO7BA_CONFIG.supabaseUrl, window.SO7BA_CONFIG.supabaseAnonKey);
+    sb = window.supabase.createClient(window.SO7BA_CONFIG.supabaseUrl, window.SO7BA_CONFIG.supabaseAnonKey, { db: { schema: window.SO7BA_CONFIG.dbSchema || "so7ba" } });
     return sb;
   }
   function esc(v) {
@@ -267,7 +267,7 @@ body{font-family:var(--font-en)}
         if (!client) return;
         sel.disabled = true;
         try {
-          var res = await client.from("so7ba_leads").update({ status: sel.value }).eq("id", id);
+          var res = await client.from("leads").update({ status: sel.value }).eq("id", id);
           if (res.error) throw res.error;
           toast("Lead status updated → " + sel.value);
           loadData();
@@ -285,7 +285,7 @@ body{font-family:var(--font-en)}
         if (!client) return;
         btn.disabled = true;
         try {
-          var res = await client.from("so7ba_leads").delete().eq("id", id);
+          var res = await client.from("leads").delete().eq("id", id);
           if (res.error) throw res.error;
           toast("Lead deleted.");
           loadData();
@@ -320,7 +320,7 @@ body{font-family:var(--font-en)}
         if (!client) return;
         sel.disabled = true;
         try {
-          var res = await client.from("so7ba_demo_orders").update({ status: sel.value }).eq("id", id);
+          var res = await client.from("demo_orders").update({ status: sel.value }).eq("id", id);
           if (res.error) throw res.error;
           toast("Order status → " + sel.value);
           loadData();
@@ -361,8 +361,8 @@ body{font-family:var(--font-en)}
     var client = getClient();
     if (!client) { setHealth("bad", "Supabase Unavailable"); return; }
     try {
-      var leadsRes = await client.from("so7ba_leads").select("*").order("created_at", { ascending: false }).limit(200);
-      var ordersRes = await client.from("so7ba_demo_orders").select("*").order("created_at", { ascending: false }).limit(100);
+      var leadsRes = await client.from("leads").select("*").order("created_at", { ascending: false }).limit(200);
+      var ordersRes = await client.from("demo_orders").select("*").order("created_at", { ascending: false }).limit(100);
       if (leadsRes.error) throw leadsRes.error;
       if (ordersRes.error) throw ordersRes.error;
       var leads = leadsRes.data || [];
@@ -374,7 +374,7 @@ body{font-family:var(--font-en)}
       renderLeads(leads);
       renderOrders(orders);
       setHealth("ok", "Connected");
-      $("#healthDetail").textContent = "Supabase: tsjnjprrvypwsizxgwsc.supabase.co · tables: so7ba_leads (" + leads.length + "), so7ba_demo_orders (" + orders.length + ")";
+      $("#healthDetail").textContent = "Supabase: tsjnjprrvypwsizxgwsc.supabase.co · schema: so7ba · tables: leads (" + leads.length + "), demo_orders (" + orders.length + ")";
     } catch (e) {
       setHealth("bad", "Connection Error");
       toast("Failed to load data: " + (e.message || e), true);
@@ -385,8 +385,8 @@ body{font-family:var(--font-en)}
     if (!client || subscribed) return;
     try {
       channel = client.channel("so7ba-dashboard");
-      channel.on("postgres_changes", { event: "*", schema: "public", table: "so7ba_demo_orders" }, function () { loadData(); });
-      channel.on("postgres_changes", { event: "*", schema: "public", table: "so7ba_leads" }, function () { loadData(); });
+      channel.on("postgres_changes", { event: "*", schema: "so7ba", table: "demo_orders" }, function () { loadData(); });
+      channel.on("postgres_changes", { event: "*", schema: "so7ba", table: "leads" }, function () { loadData(); });
       channel.subscribe(function (status) {
         if (status === "SUBSCRIBED") { subscribed = true; setHealth("ok", "Connected · Live"); }
       });
@@ -455,7 +455,7 @@ body{font-family:var(--font-en)}
     if (!client) return;
     clearOrdersBtn.disabled = true;
     try {
-      var res = await client.from("so7ba_demo_orders").delete().neq("id", "00000000-0000-0000-0000-000000000000");
+      var res = await client.from("demo_orders").delete().neq("id", "00000000-0000-0000-0000-000000000000");
       if (res.error) throw res.error;
       toast("Test orders cleared.");
       loadData();

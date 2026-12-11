@@ -216,7 +216,8 @@
       if (supabaseClient) return supabaseClient;
       if (!window.supabase || !window.SO7BA_CONFIG) return null;
       supabaseClient = window.supabase.createClient(
-        window.SO7BA_CONFIG.supabaseUrl, window.SO7BA_CONFIG.supabaseAnonKey
+        window.SO7BA_CONFIG.supabaseUrl, window.SO7BA_CONFIG.supabaseAnonKey,
+        { db: { schema: window.SO7BA_CONFIG.dbSchema || "so7ba" } }
       );
       return supabaseClient;
     } catch (e) { return null; }
@@ -378,7 +379,7 @@
     try {
       const sb = getSupabase();
       if (!sb) throw new Error("supabase unavailable");
-      const { data, error } = await sb.from("so7ba_demo_orders").insert(payload).select("id").single();
+      const { data, error } = await sb.from("demo_orders").insert(payload).select("id").single();
       if (error) throw error;
       const ticket = $("#orderTicket");
       const code = $("#ticketCode");
@@ -422,7 +423,7 @@
     try {
       const sb = getSupabase();
       if (!sb) throw new Error("supabase unavailable");
-      const { error } = await sb.from("so7ba_leads").insert(payload);
+      const { error } = await sb.from("leads").insert(payload);
       if (error) throw error;
       toast(s.ok_lead, false);
       leadForm.reset();
